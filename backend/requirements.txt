@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+beautifulsoup4
+requests
+pypdf
+langchain
+langchain-community
+chromadb
+sentence-transformers
+python-dotenv
+langchain
+langchain-community
+langchain-ollama
+langchain-core

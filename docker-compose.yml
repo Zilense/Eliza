@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    volumes:
+    - ./frontend:/app
+    - /app/node_modules
+    - /app/.next
+    depends_on:
+      - backend
+  
+  discord-bot:
+    build: ./backend
+    command: python3 discord/discord_bot.py
+    env_file:
+      - ./backend/discord/.env
+    depends_on:
+      - backend
